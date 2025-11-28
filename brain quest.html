@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrainQuest – Colourful Quiz App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, Arial;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        #quizCard {
+            background: white;
+            color: black;
+            width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.3);
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.6s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to   {opacity: 1; transform: translateY(0);}
+        }
+
+        select, button {
+            padding: 12px 18px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 15px;
+        }
+
+        select {
+            width: 200px;
+        }
+
+        button {
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff3b3b;
+            transform: scale(1.05);
+        }
+
+        .option {
+            margin: 10px 0;
+            padding: 8px;
+            background: #f3f3f3;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .option:hover {
+            background: #d6e4ff;
+        }
+
+        #scoreBox {
+            font-size: 26px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🎯 BrainQuest – Interactive Quiz System</h2>
+
+<label style="font-size:18px;">Choose a Topic:</label><br>
+<select id="topicSelect">
+    <option value="">-- Select --</option>
+    <option value="gk">General Knowledge</option>
+    <option value="science">Science</option>
+</select>
+
+<br>
+<button onclick="startQuiz()">Start Quiz</button>
+
+<div id="quizCard">
+    <h3 id="questionText"></h3>
+
+    <div class="option">
+        <input type="radio" name="opt" value="0"> <span id="opt0"></span>
+    </div>
+    <div class="option">
+        <input type="radio" name="opt" value="1"> <span id="opt1"></span>
+    </div>
+    <div class="option">
+        <input type="radio" name="opt" value="2"> <span id="opt2"></span>
+    </div>
+    <div class="option">
+        <input type="radio" name="opt" value="3"> <span id="opt3"></span>
+    </div>
+
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<h2 id="scoreBox"></h2>
+
+<script>
+// ✅ 5 QUESTIONS EACH TOPIC
+const quizzes = {
+    gk: [
+        { q: "Which is the largest ocean?", options: ["Indian", "Pacific", "Atlantic", "Arctic"], ans: 1 },
+        { q: "Who wrote India's National Anthem?", options: ["Tagore", "Gandhi", "Nehru", "Ambedkar"], ans: 0 },
+        { q: "Which is the tallest mountain?", options: ["K2", "Kanchenjunga", "Everest", "Nanda Devi"], ans: 2 },
+        { q: "Capital of Japan?", options: ["Tokyo", "Seoul", "Beijing", "Bangkok"], ans: 0 },
+        { q: "Which country invented Pizza?", options: ["USA", "France", "Italy", "Mexico"], ans: 2 }
+    ],
+
+    science: [
+        { q: "H2O represents which substance?", options: ["Hydrogen", "Oxygen", "Salt", "Water"], ans: 3 },
+        { q: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Jupiter", "Venus"], ans: 1 },
+        { q: "What gas do plants release?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"], ans: 0 },
+        { q: "What is the center of an atom called?", options: ["Electron", "Proton", "Nucleus", "Neutron"], ans: 2 },
+        { q: "Which vitamin comes from sunlight?", options: ["A", "C", "D", "B12"], ans: 2 }
+    ]
+};
+
+let currentQuiz = [];
+let index = 0;
+let score = 0;
+
+function startQuiz() {
+    let topic = document.getElementById("topicSelect").value;
+
+    if (!topic) {
+        alert("Please select a topic.");
+        return;
+    }
+
+    currentQuiz = quizzes[topic];
+    index = 0;
+    score = 0;
+
+    document.getElementById("quizCard").style.display = "block";
+    document.getElementById("scoreBox").innerHTML = "";
+    loadQuestion();
+}
+
+function loadQuestion() {
+    let q = currentQuiz[index];
+    document.getElementById("questionText").innerText = q.q;
+
+    document.getElementById("opt0").innerText = q.options[0];
+    document.getElementById("opt1").innerText = q.options[1];
+    document.getElementById("opt2").innerText = q.options[2];
+    document.getElementById("opt3").innerText = q.options[3];
+
+    document.querySelectorAll("input[name='opt']").forEach(r => r.checked = false);
+}
+
+function nextQuestion() {
+    let selected = document.querySelector("input[name='opt']:checked");
+    if (!selected) {
+        alert("Please choose an answer!");
+        return;
+    }
+
+    if (parseInt(selected.value) === currentQuiz[index].ans) {
+        score++;
+    }
+
+    index++;
+
+    if (index < currentQuiz.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quizCard").style.display = "none";
+        document.getElementById("scoreBox").innerHTML =
+            🏆 Your Final Score: ${score} / ${currentQuiz.length};
+    }
+}
+</script>
+
+</body>
+</html>
